@@ -1,0 +1,1742 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Joel &amp; Julia — Wedding Invitation</title>
+  <meta name="description" content="You have received an invitation from Joel &amp; Julia. Tap the envelope to open your wedding invitation.">
+
+  <!-- Preload critical crumpled paper texture, envelope, and self-hosted fonts -->
+  <link rel="preload" as="image" href="./assets/images/paper-bg.webp" type="image/webp" fetchpriority="high">
+  <link rel="preload" as="image" href="./assets/images/envelope.png" fetchpriority="high">
+  <link rel="preload" as="font" type="font/woff2" href="./assets/fonts/Inspiration-Regular.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="./assets/fonts/Caveat-Variable.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="./assets/fonts/NotoSerif-Variable.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="./assets/fonts/MaterialSymbolsOutlined.woff2" crossorigin>
+
+  <!-- Google Fonts: Inspiration, Caveat, Noto Serif & Material Symbols (also self-hosted in ./assets/fonts/) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400..700&family=Inspiration&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@100..900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&icon_names=calendar_month,location_on,schedule" rel="stylesheet">
+
+  <link rel="stylesheet" href="./styles.css?v=46">
+  <script src="./script.js?v=2" defer></script>
+</head>
+<body>
+  <!-- Repeating background music -->
+  <audio id="bg-music" loop preload="auto" playsinline>
+    <source src="./assets/audio/music.m4a" type="audio/mp4">
+  </audio>
+
+  <!-- Screen reader polite announcer -->
+  <div id="sr-announcer" class="visually-hidden" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- PAGE 1: Fixed non-scrolling landing envelope view -->
+  <main id="landing-view" class="page page--landing" aria-label="Invitation cover">
+    <div class="paper-backdrop" aria-hidden="true"></div>
+
+    <div class="landing-stage">
+      <header class="invite-header">
+        <p class="invite-kicker caveat-kicker anim-fade-down">YOU HAVE RECEIVED AN INVITATION FROM</p>
+        <h1 id="landing-heading" class="couple-names inspiration-regular anim-fade-up" tabindex="-1">
+          <span class="couple-names__first">Joel</span>
+          <span class="couple-names__amp" aria-hidden="true">&amp;</span>
+          <span class="visually-hidden">and</span>
+          <span class="couple-names__second">Julia</span>
+        </h1>
+      </header>
+
+      <div class="envelope-wrap anim-envelope-in">
+        <button
+          type="button"
+          id="open-invitation-btn"
+          class="envelope-btn"
+          aria-label="Tap to open wedding invitation from Joel and Julia"
+        >
+          <span class="envelope-scene">
+            <!-- Base textured handmade paper envelope -->
+            <img
+              src="./assets/images/envelope.png"
+              alt=""
+              width="499"
+              height="364"
+              fetchpriority="high"
+              class="envelope-base"
+            >
+
+            <!-- Lace trims along the left and right V-edges of the flap -->
+            <img
+              src="./assets/images/lace.png"
+              alt=""
+              width="556"
+              height="462"
+              class="envelope-lace envelope-lace--left"
+            >
+            <img
+              src="./assets/images/lace.png"
+              alt=""
+              width="556"
+              height="462"
+              class="envelope-lace envelope-lace--right"
+            >
+
+            <!-- Hanging green leaves draped at top-left corner -->
+            <img
+              src="./assets/images/leaves.png"
+              alt=""
+              width="259"
+              height="386"
+              class="envelope-leaves"
+            >
+
+            <!-- Tap prompt inside upper flap -->
+            <span class="envelope-tap-text caveat-tap">Tap to open</span>
+
+            <!-- Purple butterfly wax seal at flap vertex -->
+            <img
+              src="./assets/images/wax-seal.png"
+              alt=""
+              width="230"
+              height="225"
+              class="envelope-seal"
+            >
+
+            <!-- Joel & Julia JJ monogram crest -->
+            <img
+              src="./assets/images/monogram.png"
+              alt=""
+              width="436"
+              height="463"
+              class="envelope-monogram"
+            >
+
+            <!-- Wedding hashtag at bottom-right -->
+            <span class="envelope-hashtag caveat-hashtag" aria-hidden="true">#JoeliaSaidIDo</span>
+          </span>
+        </button>
+      </div>
+    </div>
+  </main>
+
+  <!-- PAGE 2: Long scrollable invitation page -->
+  <section
+    id="invitation-view"
+    class="page page--details"
+    aria-label="Wedding invitation details"
+    hidden
+    inert
+  >
+    <div class="paper-backdrop paper-backdrop--p2" aria-hidden="true"></div>
+
+    <!-- Top hero collage section -->
+    <header id="sec-home" class="p2-hero">
+      <img
+        src="./assets/images/p2-lavender-sprig.png"
+        alt=""
+        width="264"
+        height="600"
+        class="p2-lavender-sprig p2-anim-fade"
+      >
+
+      <div class="p2-envelope-stage p2-anim-envelope">
+        <!-- Open floral-lined envelope back -->
+        <img
+          src="./assets/images/p2-envelope-open.png"
+          alt=""
+          width="605"
+          height="624"
+          class="p2-envelope-open"
+        >
+
+        <!-- Couple stamp photo sliding out from inside envelope -->
+        <img
+          src="./assets/images/p2-couple-stamp.png"
+          alt="Joel and Julia smiling together"
+          width="792"
+          height="894"
+          class="p2-couple-stamp"
+        >
+
+        <!-- Scripture verse tag sliding out from inside envelope (only non-word bottom edge tucked inside) -->
+        <div class="p2-verse-wrap">
+          <img
+            src="./assets/images/p2-verse-tag.png"
+            alt="The Lord has done this, and it is marvelous in our eyes. Psalms 118:23"
+            width="532"
+            height="654"
+            class="p2-verse-tag"
+          >
+          <span class="p2-verse-ref noto-serif-verse" aria-hidden="true">PSALMS 118:23</span>
+        </div>
+
+        <!-- Front pocket of open envelope overlapping stamp and non-word edge of verse tag -->
+        <img
+          src="./assets/images/p2-envelope-front.png"
+          alt=""
+          width="605"
+          height="624"
+          class="p2-envelope-front"
+        >
+
+        <!-- Wildflower bouquet falling from the envelope -->
+        <img
+          src="./assets/images/p2-bouquet.png"
+          alt=""
+          width="468"
+          height="520"
+          class="p2-bouquet"
+        >
+
+        <!-- JJ monogram crest -->
+        <img
+          src="./assets/images/monogram.png"
+          alt=""
+          width="436"
+          height="463"
+          class="p2-monogram"
+        >
+
+        <!-- Same Caveat hand-lettered hashtag as Page 1 -->
+        <span class="p2-hashtag caveat-hashtag">#JoeliaSaidIDo</span>
+      </div>
+
+      <!-- "The wedding of" calligraphy -->
+      <img
+        src="./assets/images/p2-wedding-of.png"
+        alt="The wedding of"
+        width="634"
+        height="200"
+        class="p2-wedding-of p2-anim-fade p2-anim-fade--1"
+      >
+
+      <!-- Full-width watercolor lavender border -->
+      <div class="p2-lavender-border p2-anim-fade p2-anim-fade--2" aria-hidden="true"></div>
+    </header>
+
+    <!-- White banner: Couple names, date/location, dynamic countdown -->
+    <div class="p2-banner p2-anim-fade p2-anim-fade--3">
+      <h1 id="details-heading" class="p2-names noto-serif-display" tabindex="-1">JOEL &amp; JULIA</h1>
+      <p class="p2-meta noto-serif-meta">
+        DECEMBER 30, 2026 &bull; THIRUVALLA, KERALA, INDIA
+      </p>
+      <p id="countdown-text" class="p2-countdown noto-serif-meta" aria-live="polite"></p>
+    </div>
+
+    <!-- Quick-access section links -->
+    <nav class="p2-nav p2-anim-fade p2-anim-fade--4" aria-label="Invitation sections">
+      <ul class="p2-nav__list">
+        <li><a href="#sec-home" class="p2-nav__link noto-serif-nav is-active" aria-current="true">Home</a></li>
+        <li><a href="#sec-events" class="p2-nav__link noto-serif-nav">Events</a></li>
+        <li><a href="#sec-story" class="p2-nav__link noto-serif-nav">Our Story</a></li>
+        <li><a href="#sec-family" class="p2-nav__link noto-serif-nav">Family</a></li>
+        <li><a href="#sec-live" class="p2-nav__link noto-serif-nav">Live</a></li>
+        <li><a href="#sec-order" class="p2-nav__link noto-serif-nav">Order of Service</a></li>
+        <li><a href="#sec-travel" class="p2-nav__link noto-serif-nav">Travel</a></li>
+        <li><a href="#sec-photos" class="p2-nav__link noto-serif-nav">Photos</a></li>
+        <li><a href="#sec-theme" class="p2-nav__link noto-serif-nav">Theme</a></li>
+      </ul>
+    </nav>
+
+    <!-- Full-width couple photo (Paragraph text(24).png) popping up on scroll -->
+    <figure class="p2-photo-wrap reveal-item">
+      <picture>
+        <source srcset="./assets/images/p2-couple-house.webp" type="image/webp">
+        <img
+          src="./assets/images/p2-couple-house.jpg"
+          alt="Joel and Julia walking hand in hand in front of a blue house"
+          width="1024"
+          height="603"
+          loading="lazy"
+          class="p2-photo"
+        >
+      </picture>
+    </figure>
+
+    <!-- Session 1: Date, Venue & Time strip + Add to Calendar -->
+    <section id="sec-events" class="p2-event-strip reveal-item" aria-label="Wedding date, venue, and time">
+      <div class="p2-event-grid">
+        <div class="p2-event-col">
+          <span class="material-symbols-outlined p2-event-icon" aria-hidden="true">calendar_month</span>
+          <p class="p2-event-text noto-serif-meta">DECEMBER 30, 2026</p>
+        </div>
+        <div class="p2-event-col p2-event-col--mid">
+          <span class="material-symbols-outlined p2-event-icon" aria-hidden="true">location_on</span>
+          <p class="p2-event-text noto-serif-meta">LOYAL CONVENTION CENTER, KUMBANAD</p>
+        </div>
+        <div class="p2-event-col">
+          <span class="material-symbols-outlined p2-event-icon" aria-hidden="true">schedule</span>
+          <p class="p2-event-text noto-serif-meta">10:30 AM</p>
+        </div>
+      </div>
+
+      <div class="p2-calendar-action">
+        <button
+          type="button"
+          id="add-calendar-btn"
+          class="p2-pill-btn noto-serif-nav"
+          popovertarget="calendar-menu"
+        >
+          Add to Calendar
+        </button>
+
+        <div id="calendar-menu" popover="auto" class="p2-calendar-popover" aria-label="Choose calendar option">
+          <p class="p2-calendar-popover__title noto-serif-nav">Save Wedding Date</p>
+          <a
+            href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Joel+%26+Julia+Wedding&dates=20261230T103000/20261230T140000&ctz=Asia/Kolkata&location=Loyal+Convention+Center%2C+Kumbanad%2C+Thiruvalla%2C+Kerala%2C+India&details=Wedding+of+Joel+and+Julia.+Join+us+to+celebrate!+%23JoeliaSaidIDo"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="p2-calendar-choice noto-serif-meta"
+          >
+            Add to Google Calendar
+          </a>
+          <button type="button" id="download-ics-btn" class="p2-calendar-choice noto-serif-meta">
+            Apple / Device Calendar (.ics)
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Session 2: Engagement, Wedding Day, Live Countdown & PDF Invitation Download -->
+    <section class="p2-engagement-wrap reveal-item" aria-labelledby="heading-engagement">
+      <img
+        src="./assets/images/p2-lavender-right.png"
+        alt=""
+        width="315"
+        height="853"
+        loading="lazy"
+        class="p2-lavender-right"
+      >
+
+      <div class="p2-engagement-card">
+        <div class="p2-engagement-block">
+          <h2 id="heading-engagement" class="p2-subhead noto-serif-nav">ENGAGEMENT</h2>
+          <p class="p2-detail-line noto-serif-meta">SATURDAY, DECEMBER 26, 2026</p>
+          <p class="p2-detail-line p2-detail-line--time noto-serif-meta">10:30AM TO 1:00PM</p>
+          <p class="p2-venue-name noto-serif-body">La Maria Castle</p>
+          <p class="p2-venue-addr noto-serif-body">Church Rd, Kechery, Eranellur, Keralam 680501</p>
+        </div>
+
+        <div class="p2-wedding-block">
+          <h3 class="p2-subhead noto-serif-nav">WEDDING DAY</h3>
+          <p class="p2-detail-line noto-serif-meta">DECEMBER 30, 2026</p>
+        </div>
+
+        <div class="p2-live-box" aria-label="Live countdown to wedding day">
+          <div class="p2-live-grid">
+            <div class="p2-live-tile">
+              <span id="cd-days" class="p2-live-num noto-serif-display">00</span>
+              <span class="p2-live-label noto-serif-meta">DAYS</span>
+            </div>
+            <div class="p2-live-tile">
+              <span id="cd-hours" class="p2-live-num noto-serif-display">00</span>
+              <span class="p2-live-label noto-serif-meta">HOURS</span>
+            </div>
+            <div class="p2-live-tile">
+              <span id="cd-minutes" class="p2-live-num noto-serif-display">00</span>
+              <span class="p2-live-label noto-serif-meta">MINUTES</span>
+            </div>
+            <div class="p2-live-tile">
+              <span id="cd-seconds" class="p2-live-num noto-serif-display">00</span>
+              <span class="p2-live-label noto-serif-meta">SECONDS</span>
+            </div>
+          </div>
+
+          <p id="cd-stats" class="p2-live-stats noto-serif-body" aria-live="polite">
+            <span class="p2-stat-item">
+              <svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true" class="p2-stat-icon">
+                <path fill="#a33c68" d="M19 4h-1V2h-2v2H8V2H6v2H5c-1.1 0-2 .9-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6c0-1.1-.9-2-2-2zm0 16H5V10h14v10z"/>
+              </svg>
+              <span id="cd-weekends">0 weekends left</span>
+            </span>
+            <span aria-hidden="true">&bull;</span>
+            <span class="p2-stat-item">
+              <svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true" class="p2-stat-icon">
+                <path fill="#a33c68" d="M12.34 2.02C6.59 1.82 2 6.42 2 12c0 5.52 4.48 10 10 10 3.71 0 6.93-2.02 8.66-5.02-7.51-.25-12.09-8.43-8.32-14.96z"/>
+              </svg>
+              <span id="cd-sleeps">0 sleeps to go</span>
+            </span>
+            <span aria-hidden="true">&bull;</span>
+            <span class="p2-stat-item">
+              <svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true" class="p2-stat-icon">
+                <path fill="#8c58a8" d="M17 3H7c-1.1 0-2 .9-2 2v16l7-3 7 3V5c0-1.1-.9-2-2-2z"/>
+              </svg>
+              <span id="cd-fridays">0 Fridays to plan</span>
+            </span>
+          </p>
+        </div>
+
+        <div class="p2-download-action">
+          <a
+            href="./assets/pdf/JoeliaSaidIDo.pdf"
+            download="JoeliaSaidIDo.pdf"
+            class="p2-pill-btn noto-serif-nav"
+          >
+            Download Invitation Card
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Session 3: Our Story vertical timeline -->
+    <section id="sec-story" class="p2-story-wrap" aria-labelledby="heading-story">
+      <img
+        src="./assets/images/p2-lavender-sprig.png"
+        alt=""
+        width="264"
+        height="600"
+        loading="lazy"
+        class="p2-story-lavender-left"
+      >
+      <img
+        src="./assets/images/story-lavender.png"
+        alt=""
+        width="408"
+        height="909"
+        loading="lazy"
+        class="p2-story-lavender-right"
+      >
+
+      <div class="p2-story-card">
+        <h2 id="heading-story" class="p2-story-title noto-serif-display reveal-item">Our Story</h2>
+
+        <div class="p2-story-timeline">
+          <div class="p2-story-spine" aria-hidden="true"></div>
+
+          <!-- Milestone 1 -->
+          <div class="p2-story-row">
+            <div class="p2-story-slot p2-story-slot--left">
+              <figure class="p2-polaroid p2-polaroid--portrait reveal-item">
+                <picture>
+                  <source srcset="./assets/images/story-1.webp" type="image/webp">
+                  <img
+                    src="./assets/images/story-1.jpg"
+                    alt="View of an airplane wing flying above white clouds"
+                    width="551"
+                    height="732"
+                    loading="lazy"
+                    class="p2-polaroid__photo"
+                  >
+                </picture>
+                <img
+                  src="./assets/images/story-frame-portrait.png"
+                  alt=""
+                  width="627"
+                  height="789"
+                  loading="lazy"
+                  class="p2-polaroid__frame"
+                >
+              </figure>
+            </div>
+            <div class="p2-story-axis" aria-hidden="true">
+              <span class="p2-story-dot"></span>
+            </div>
+            <div class="p2-story-slot p2-story-slot--right">
+              <div class="p2-story-caption reveal-item">
+                <p class="p2-story-quote noto-serif-body">&ldquo;The journey to us began.&rdquo;</p>
+                <p class="p2-story-sub noto-serif-body">
+                  A little planning, a lot of excitement, and a trip to Singapore that would change everything..
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Milestone 2 -->
+          <div class="p2-story-row">
+            <div class="p2-story-slot p2-story-slot--left">
+              <div class="p2-story-caption reveal-item">
+                <p class="p2-story-quote noto-serif-body">&ldquo;Where our story found its first date&rdquo;</p>
+                <p class="p2-story-sub noto-serif-body">
+                  Marina Bay Sands witnessed the beginning of something beautiful
+                </p>
+              </div>
+            </div>
+            <div class="p2-story-axis" aria-hidden="true">
+              <span class="p2-story-dot"></span>
+            </div>
+            <div class="p2-story-slot p2-story-slot--right">
+              <figure class="p2-polaroid p2-polaroid--portrait reveal-item">
+                <picture>
+                  <source srcset="./assets/images/story-2.webp" type="image/webp">
+                  <img
+                    src="./assets/images/story-2.jpg"
+                    alt="Joel and Julia smiling on their first date at Marina Bay Sands"
+                    width="584"
+                    height="779"
+                    loading="lazy"
+                    class="p2-polaroid__photo"
+                  >
+                </picture>
+                <img
+                  src="./assets/images/story-frame-portrait.png"
+                  alt=""
+                  width="627"
+                  height="789"
+                  loading="lazy"
+                  class="p2-polaroid__frame"
+                >
+              </figure>
+            </div>
+          </div>
+
+          <!-- Milestone 3 (Landscape photo) -->
+          <div class="p2-story-row">
+            <div class="p2-story-slot p2-story-slot--left">
+              <figure class="p2-polaroid p2-polaroid--landscape reveal-item">
+                <picture>
+                  <source srcset="./assets/images/story-3.webp" type="image/webp">
+                  <img
+                    src="./assets/images/story-3.jpg"
+                    alt="Joel and Julia standing together beside green foliage"
+                    width="804"
+                    height="537"
+                    loading="lazy"
+                    class="p2-polaroid__photo"
+                  >
+                </picture>
+                <img
+                  src="./assets/images/story-frame-landscape.png"
+                  alt=""
+                  width="748"
+                  height="622"
+                  loading="lazy"
+                  class="p2-polaroid__frame"
+                >
+              </figure>
+            </div>
+            <div class="p2-story-axis" aria-hidden="true">
+              <span class="p2-story-dot"></span>
+            </div>
+            <div class="p2-story-slot p2-story-slot--right">
+              <div class="p2-story-caption reveal-item">
+                <p class="p2-story-quote noto-serif-body">&ldquo;A special meeting, a beautiful decision&rdquo;</p>
+                <p class="p2-story-sub noto-serif-body">our next chapter began!</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Milestone 4 -->
+          <div class="p2-story-row">
+            <div class="p2-story-slot p2-story-slot--left">
+              <div class="p2-story-caption reveal-item">
+                <p class="p2-story-quote noto-serif-body">&ldquo;The day we put a date to our dreams!&rdquo;</p>
+                <p class="p2-story-sub noto-serif-body">
+                  A promise made, a wedding to look forward to!
+                </p>
+              </div>
+            </div>
+            <div class="p2-story-axis" aria-hidden="true">
+              <span class="p2-story-dot"></span>
+            </div>
+            <div class="p2-story-slot p2-story-slot--right">
+              <figure class="p2-polaroid p2-polaroid--portrait reveal-item">
+                <picture>
+                  <source srcset="./assets/images/story-4.webp" type="image/webp">
+                  <img
+                    src="./assets/images/story-4.jpg"
+                    alt="Joel presenting a bouquet to Julia with family around"
+                    width="576"
+                    height="768"
+                    loading="lazy"
+                    class="p2-polaroid__photo"
+                  >
+                </picture>
+                <img
+                  src="./assets/images/story-frame-portrait.png"
+                  alt=""
+                  width="627"
+                  height="789"
+                  loading="lazy"
+                  class="p2-polaroid__frame"
+                >
+              </figure>
+            </div>
+          </div>
+
+          <!-- Milestone 5 -->
+          <div class="p2-story-row">
+            <div class="p2-story-slot p2-story-slot--left">
+              <figure class="p2-polaroid p2-polaroid--portrait reveal-item">
+                <picture>
+                  <source srcset="./assets/images/story-5.webp" type="image/webp">
+                  <img
+                    src="./assets/images/story-5.jpg"
+                    alt="Joel and Julia reunited together in India"
+                    width="591"
+                    height="786"
+                    loading="lazy"
+                    class="p2-polaroid__photo"
+                  >
+                </picture>
+                <img
+                  src="./assets/images/story-frame-portrait.png"
+                  alt=""
+                  width="627"
+                  height="789"
+                  loading="lazy"
+                  class="p2-polaroid__frame"
+                >
+              </figure>
+            </div>
+            <div class="p2-story-axis" aria-hidden="true">
+              <span class="p2-story-dot"></span>
+            </div>
+            <div class="p2-story-slot p2-story-slot--right">
+              <div class="p2-story-caption reveal-item">
+                <p class="p2-story-quote noto-serif-body">&ldquo;Miles apart, hearts together, finally reunited.&rdquo;</p>
+                <p class="p2-story-sub noto-serif-body">finally together in India</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Milestone 6 -->
+          <div class="p2-story-row">
+            <div class="p2-story-slot p2-story-slot--left">
+              <div class="p2-story-caption reveal-item">
+                <p class="p2-story-quote noto-serif-body">&ldquo;Trivandrum, and a little closer to home.&rdquo;</p>
+                <p class="p2-story-sub noto-serif-body">
+                  Another beautiful reunion, with forever feeling closer than ever.
+                </p>
+              </div>
+            </div>
+            <div class="p2-story-axis" aria-hidden="true">
+              <span class="p2-story-dot"></span>
+            </div>
+            <div class="p2-story-slot p2-story-slot--right">
+              <figure class="p2-polaroid p2-polaroid--portrait reveal-item">
+                <picture>
+                  <source srcset="./assets/images/story-6.webp" type="image/webp">
+                  <img
+                    src="./assets/images/story-6.jpg"
+                    alt="Joel and Julia smiling in a car selfie in Trivandrum"
+                    width="648"
+                    height="864"
+                    loading="lazy"
+                    class="p2-polaroid__photo"
+                  >
+                </picture>
+                <img
+                  src="./assets/images/story-frame-portrait.png"
+                  alt=""
+                  width="627"
+                  height="789"
+                  loading="lazy"
+                  class="p2-polaroid__frame"
+                >
+              </figure>
+            </div>
+          </div>
+
+          <!-- Milestone 7 -->
+          <div class="p2-story-row">
+            <div class="p2-story-slot p2-story-slot--left">
+              <figure class="p2-polaroid p2-polaroid--portrait reveal-item">
+                <picture>
+                  <source srcset="./assets/images/story-7.webp" type="image/webp">
+                  <img
+                    src="./assets/images/story-7.jpg"
+                    alt="Joel and Julia posing together at her new home"
+                    width="615"
+                    height="842"
+                    loading="lazy"
+                    class="p2-polaroid__photo"
+                  >
+                </picture>
+                <img
+                  src="./assets/images/story-frame-portrait.png"
+                  alt=""
+                  width="627"
+                  height="789"
+                  loading="lazy"
+                  class="p2-polaroid__frame"
+                >
+              </figure>
+            </div>
+            <div class="p2-story-axis" aria-hidden="true">
+              <span class="p2-story-dot"></span>
+            </div>
+            <div class="p2-story-slot p2-story-slot--right">
+              <div class="p2-story-caption reveal-item">
+                <p class="p2-story-quote noto-serif-body">&ldquo;Reunited at her new home&rdquo;</p>
+                <p class="p2-story-sub noto-serif-body">and a love growing closer to forever.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Milestone 8 -->
+          <div class="p2-story-row">
+            <div class="p2-story-slot p2-story-slot--left">
+              <div class="p2-story-caption reveal-item">
+                <p class="p2-story-quote noto-serif-body">&ldquo;Our tiniest blessing gave his approval!&rdquo;</p>
+                <p class="p2-story-sub noto-serif-body">
+                  Our little Emmanuel approved, and Julia officially became his Aunty!
+                </p>
+              </div>
+            </div>
+            <div class="p2-story-axis" aria-hidden="true">
+              <span class="p2-story-dot"></span>
+            </div>
+            <div class="p2-story-slot p2-story-slot--right">
+              <figure class="p2-polaroid p2-polaroid--portrait reveal-item">
+                <picture>
+                  <source srcset="./assets/images/story-8.webp" type="image/webp">
+                  <img
+                    src="./assets/images/story-8.jpg"
+                    alt="Julia smiling while holding baby Emmanuel"
+                    width="650"
+                    height="864"
+                    loading="lazy"
+                    class="p2-polaroid__photo"
+                  >
+                </picture>
+                <img
+                  src="./assets/images/story-frame-portrait.png"
+                  alt=""
+                  width="627"
+                  height="789"
+                  loading="lazy"
+                  class="p2-polaroid__frame"
+                >
+              </figure>
+            </div>
+          </div>
+        </div>
+
+        <div class="p2-story-end reveal-item">
+          <img
+            src="./assets/images/story-infinity.png"
+            alt="Infinity heart flourish"
+            width="236"
+            height="67"
+            loading="lazy"
+            class="p2-story-infinity"
+          >
+        </div>
+      </div>
+    </section>
+
+    <!-- Session 4: Baby couple sticker, left lavender, heart & "AND NOW These kids ARE GETTING MARRIED" -->
+    <section class="p2-kids-wrap" aria-label="Childhood wedding moment">
+      <span class="p2-kids-lavender-wrap reveal-item" aria-hidden="true">
+        <img
+          src="./assets/images/p2-kids-lavender.png"
+          alt=""
+          width="375"
+          height="888"
+          loading="lazy"
+          class="p2-kids-lavender"
+        >
+      </span>
+
+      <div class="p2-kids-stage">
+        <img
+          src="./assets/images/p2-baby-couple.png"
+          alt="Young Joel in a tuxedo kneeling with flowers beside young Julia in a lace wedding dress"
+          width="847"
+          height="865"
+          loading="lazy"
+          class="p2-baby-couple reveal-item"
+        >
+
+        <span class="p2-kids-heart-wrap reveal-item" aria-hidden="true">
+          <img
+            src="./assets/images/p2-kids-heart.gif"
+            alt=""
+            width="797"
+            height="715"
+            loading="lazy"
+            class="p2-kids-heart"
+          >
+        </span>
+      </div>
+
+      <div class="p2-kids-banner reveal-item">
+        <p class="p2-kids-kicker noto-serif-meta">AND NOW</p>
+        <p class="p2-kids-script inspiration-regular">These kids</p>
+        <p class="p2-kids-kicker noto-serif-meta">ARE GETTING MARRIED</p>
+      </div>
+    </section>
+
+    <!-- Session 5: Our Family -->
+    <section id="sec-family" class="p2-family-wrap" aria-labelledby="heading-family">
+      <span class="p2-family-lavender-wrap reveal-item" aria-hidden="true">
+        <img
+          src="./assets/images/p2-family-lavender.png"
+          alt=""
+          width="346"
+          height="993"
+          loading="lazy"
+          class="p2-family-lavender"
+        >
+      </span>
+
+      <div class="p2-family-card">
+        <h2 id="heading-family" class="p2-family-title noto-serif-display reveal-item">Our family</h2>
+
+        <div class="p2-family-groups">
+          <!-- Groom's Family -->
+          <div class="p2-family-branch">
+            <p class="p2-family-address p2-family-address--groom noto-serif-body reveal-item">
+              Alamala Varapurath(H) Anjlithanam PO, Kaviyoor, Thiruvalla
+            </p>
+
+            <div class="p2-family-group p2-family-group--groom">
+              <div class="p2-family-grid">
+              <div class="p2-family-row p2-family-row--pair">
+                <figure class="p2-family-member reveal-item">
+                  <img
+                    src="./assets/images/family-groom-1-jose.png"
+                    alt="Portrait of Jose V Cherian, Groom's Father"
+                    width="484"
+                    height="612"
+                    loading="lazy"
+                    class="p2-family-photo"
+                  >
+                  <figcaption class="p2-family-caption">
+                    <span class="p2-family-name noto-serif-display">Jose V Cherian</span>
+                    <span class="p2-family-role noto-serif-body">Groom's Father</span>
+                  </figcaption>
+                </figure>
+
+                <figure class="p2-family-member reveal-item">
+                  <img
+                    src="./assets/images/family-groom-2-deenama.png"
+                    alt="Portrait of Deenama P M, Groom's Mother"
+                    width="466"
+                    height="588"
+                    loading="lazy"
+                    class="p2-family-photo"
+                  >
+                  <figcaption class="p2-family-caption">
+                    <span class="p2-family-name noto-serif-display">Deenama P M</span>
+                    <span class="p2-family-role noto-serif-body">Groom's Mother</span>
+                  </figcaption>
+                </figure>
+              </div>
+
+              <div class="p2-family-row p2-family-row--trio">
+                <figure class="p2-family-member reveal-item">
+                  <img
+                    src="./assets/images/family-groom-3-joel-jacob.png"
+                    alt="Portrait of Joel Jacob, Groom's Brother in law"
+                    width="474"
+                    height="600"
+                    loading="lazy"
+                    class="p2-family-photo"
+                  >
+                  <figcaption class="p2-family-caption">
+                    <span class="p2-family-name noto-serif-display">Joel Jacob</span>
+                    <span class="p2-family-role noto-serif-body">Groom's Brother in law</span>
+                  </figcaption>
+                </figure>
+
+                <figure class="p2-family-member reveal-item">
+                  <img
+                    src="./assets/images/family-groom-4-jeedhu.png"
+                    alt="Portrait of Jeedhu Jose, Groom's Sister"
+                    width="484"
+                    height="612"
+                    loading="lazy"
+                    class="p2-family-photo"
+                  >
+                  <figcaption class="p2-family-caption">
+                    <span class="p2-family-name noto-serif-display">Jeedhu Jose</span>
+                    <span class="p2-family-role noto-serif-body">Groom's Sister</span>
+                  </figcaption>
+                </figure>
+
+                <figure class="p2-family-member reveal-item">
+                  <img
+                    src="./assets/images/family-groom-5-emmanuel.png"
+                    alt="Portrait of Emmanuel Jacob, Groom's Nephew"
+                    width="484"
+                    height="612"
+                    loading="lazy"
+                    class="p2-family-photo"
+                  >
+                  <figcaption class="p2-family-caption">
+                    <span class="p2-family-name noto-serif-display">Emmanuel Jacob</span>
+                    <span class="p2-family-role noto-serif-body">Groom's Nephew</span>
+                  </figcaption>
+                </figure>
+              </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Bride's Family -->
+          <div class="p2-family-branch">
+            <p class="p2-family-address p2-family-address--bride noto-serif-body reveal-item">
+              Glory Home, Vadukkoot House, Manappadi, Pavaratty P.O, Thrissur
+            </p>
+
+            <div class="p2-family-group p2-family-group--bride">
+              <div class="p2-family-grid">
+              <div class="p2-family-row p2-family-row--pair">
+                <figure class="p2-family-member reveal-item">
+                  <img
+                    src="./assets/images/family-bride-1-chacko.png"
+                    alt="Portrait of Chacko V Devassy, Bride's Father"
+                    width="484"
+                    height="612"
+                    loading="lazy"
+                    class="p2-family-photo"
+                  >
+                  <figcaption class="p2-family-caption">
+                    <span class="p2-family-name noto-serif-display">Chacko V Devassy</span>
+                    <span class="p2-family-role noto-serif-body">Bride's Father</span>
+                  </figcaption>
+                </figure>
+
+                <figure class="p2-family-member reveal-item">
+                  <img
+                    src="./assets/images/family-bride-2-jiji.png"
+                    alt="Portrait of Jiji T Cheriyan, Bride's Mother"
+                    width="484"
+                    height="612"
+                    loading="lazy"
+                    class="p2-family-photo"
+                  >
+                  <figcaption class="p2-family-caption">
+                    <span class="p2-family-name noto-serif-display">Jiji T Cheriyan</span>
+                    <span class="p2-family-role noto-serif-body">Bride's Mother</span>
+                  </figcaption>
+                </figure>
+              </div>
+
+              <div class="p2-family-row p2-family-row--trio">
+                <figure class="p2-family-member reveal-item">
+                  <img
+                    src="./assets/images/family-bride-3-tesly.png"
+                    alt="Portrait of Tesly Kuriakkose, Bride's Brother in Law"
+                    width="484"
+                    height="612"
+                    loading="lazy"
+                    class="p2-family-photo"
+                  >
+                  <figcaption class="p2-family-caption">
+                    <span class="p2-family-name noto-serif-display">Tesly Kuriakkose</span>
+                    <span class="p2-family-role noto-serif-body">Bride's Brother in Law</span>
+                  </figcaption>
+                </figure>
+
+                <figure class="p2-family-member reveal-item">
+                  <img
+                    src="./assets/images/family-bride-4-lydia.png"
+                    alt="Portrait of Lydia Chacko, Bride's Sister"
+                    width="484"
+                    height="612"
+                    loading="lazy"
+                    class="p2-family-photo"
+                  >
+                  <figcaption class="p2-family-caption">
+                    <span class="p2-family-name noto-serif-display">Lydia Chacko</span>
+                    <span class="p2-family-role noto-serif-body">Bride's Sister</span>
+                  </figcaption>
+                </figure>
+
+                <figure class="p2-family-member reveal-item">
+                  <img
+                    src="./assets/images/family-bride-5-gloria.png"
+                    alt="Portrait of Gloria Chacko, Bride's Sister"
+                    width="484"
+                    height="612"
+                    loading="lazy"
+                    class="p2-family-photo"
+                  >
+                  <figcaption class="p2-family-caption">
+                    <span class="p2-family-name noto-serif-display">Gloria Chacko</span>
+                    <span class="p2-family-role noto-serif-body">Bride's Sister</span>
+                  </figcaption>
+                </figure>
+              </div>
+            </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Session 6: Live Telecast -->
+    <section id="sec-live" class="p2-telecast-wrap" aria-labelledby="heading-live">
+      <span class="p2-telecast-lavender-wrap reveal-item" aria-hidden="true">
+        <img
+          src="./assets/images/p2-kids-lavender.png"
+          alt=""
+          width="375"
+          height="888"
+          loading="lazy"
+          class="p2-telecast-lavender"
+        >
+      </span>
+
+      <div class="p2-telecast-card">
+        <h2 id="heading-live" class="p2-telecast-title noto-serif-display reveal-item">Live Telecast</h2>
+
+        <div class="p2-telecast-list">
+          <article class="p2-telecast-item reveal-item">
+            <div class="p2-telecast-head">
+              <div class="p2-telecast-meta">
+                <h3 class="p2-telecast-event noto-serif-display">Engagement</h3>
+                <p class="p2-telecast-date noto-serif-body">Saturday, December 26, 2026 · 10:30 AM</p>
+              </div>
+              <a
+                href="https://www.youtube.com/live/LDTnc3i8cB0?si=15KH0UCtXWZOn9bm"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="p2-telecast-ext noto-serif-body"
+              >
+                Watch on YouTube
+              </a>
+            </div>
+
+            <div class="p2-telecast-frame">
+              <iframe
+                class="p2-telecast-iframe"
+                src="https://www.youtube.com/embed/LDTnc3i8cB0?si=15KH0UCtXWZOn9bm"
+                title="Engagement Live Telecast — Joel & Julia"
+                loading="lazy"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                referrerpolicy="strict-origin-when-cross-origin"
+                allowfullscreen
+              ></iframe>
+            </div>
+          </article>
+
+          <article class="p2-telecast-item reveal-item">
+            <div class="p2-telecast-head">
+              <div class="p2-telecast-meta">
+                <h3 class="p2-telecast-event noto-serif-display">Wedding</h3>
+                <p class="p2-telecast-date noto-serif-body">Wednesday, December 30, 2026 · 10:30 AM</p>
+              </div>
+              <a
+                href="https://www.youtube.com/live/0yqHvTvzsDA?si=BIytduRxPTNE-gQk"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="p2-telecast-ext noto-serif-body"
+              >
+                Watch on YouTube
+              </a>
+            </div>
+
+            <div class="p2-telecast-frame">
+              <iframe
+                class="p2-telecast-iframe"
+                src="https://www.youtube.com/embed/0yqHvTvzsDA?si=BIytduRxPTNE-gQk"
+                title="Wedding Live Telecast — Joel & Julia"
+                loading="lazy"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                referrerpolicy="strict-origin-when-cross-origin"
+                allowfullscreen
+              ></iframe>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Session 7: Order of Service (edit items or fill assignee spans as details are finalized) -->
+    <section id="sec-order" class="p2-order-wrap" aria-labelledby="heading-order">
+      <span class="p2-order-lavender-wrap reveal-item" aria-hidden="true">
+        <img
+          src="./assets/images/story-lavender.png"
+          alt=""
+          width="408"
+          height="909"
+          loading="lazy"
+          class="p2-order-lavender"
+        >
+      </span>
+
+      <div class="p2-order-sheet reveal-item">
+        <div class="p2-order-inner">
+          <h2 id="heading-order" class="p2-order-title noto-serif-display">Order of Service</h2>
+
+          <ol class="p2-order-list noto-serif-body">
+            <li class="p2-order-row p2-order-row--colon">
+              <span class="p2-order-label">Chairman</span>
+              <span class="p2-order-colon" aria-hidden="true">:</span>
+              <span class="p2-order-assignee"></span>
+            </li>
+            <li class="p2-order-row p2-order-row--colon">
+              <span class="p2-order-label">Opening Prayer</span>
+              <span class="p2-order-colon" aria-hidden="true">:</span>
+              <span class="p2-order-assignee"></span>
+            </li>
+            <li class="p2-order-row p2-order-row--colon">
+              <span class="p2-order-label">Introduction</span>
+              <span class="p2-order-colon" aria-hidden="true">:</span>
+              <span class="p2-order-assignee"></span>
+            </li>
+            <li class="p2-order-row p2-order-row--colon">
+              <span class="p2-order-label">Song</span>
+              <span class="p2-order-colon" aria-hidden="true">:</span>
+              <span class="p2-order-assignee"></span>
+            </li>
+            <li class="p2-order-row">
+              <span class="p2-order-label">Bridal March</span>
+            </li>
+            <li class="p2-order-row">
+              <span class="p2-order-label">Song and inviting family to stage</span>
+            </li>
+            <li class="p2-order-row">
+              <span class="p2-order-label">Scripture Reading</span>
+            </li>
+            <li class="p2-order-row">
+              <span class="p2-order-label">Prayer</span>
+            </li>
+            <li class="p2-order-row p2-order-row--colon">
+              <span class="p2-order-label">Welcome Address</span>
+              <span class="p2-order-colon" aria-hidden="true">:</span>
+              <span class="p2-order-assignee"></span>
+            </li>
+            <li class="p2-order-row">
+              <span class="p2-order-label">Introduction to Bride &amp; Groom</span>
+            </li>
+            <li class="p2-order-row">
+              <span class="p2-order-label">Song</span>
+            </li>
+            <li class="p2-order-row">
+              <span class="p2-order-label">Message</span>
+            </li>
+            <li class="p2-order-row">
+              <span class="p2-order-label">Song</span>
+            </li>
+            <li class="p2-order-row">
+              <span class="p2-order-label">Message &amp; Solemnization</span>
+            </li>
+            <li class="p2-order-row">
+              <span class="p2-order-label">Prayer of Blessing</span>
+            </li>
+            <li class="p2-order-row">
+              <span class="p2-order-label">Song</span>
+            </li>
+            <li class="p2-order-row">
+              <span class="p2-order-label">Signing of the Register</span>
+            </li>
+            <li class="p2-order-row">
+              <span class="p2-order-label">Song</span>
+            </li>
+            <li class="p2-order-row">
+              <span class="p2-order-label">Scripture Reading</span>
+            </li>
+            <li class="p2-order-row">
+              <span class="p2-order-label">Felicitation</span>
+            </li>
+            <li class="p2-order-row">
+              <span class="p2-order-label">Vote of Thanks</span>
+            </li>
+            <li class="p2-order-row">
+              <span class="p2-order-label">Closing Prayer and Prayer for Food</span>
+            </li>
+            <li class="p2-order-row">
+              <span class="p2-order-label">Benediction</span>
+            </li>
+          </ol>
+
+          <div class="p2-order-reception">
+            <h3 class="p2-order-subtitle noto-serif-display">RECEPTION</h3>
+            <ol class="p2-order-list p2-order-list--reception noto-serif-body">
+              <li class="p2-order-row">
+                <span class="p2-order-label">Family introduction - hosted by mc</span>
+              </li>
+              <li class="p2-order-row">
+                <span class="p2-order-label">Cake cutting &amp; Wine toasting</span>
+              </li>
+              <li class="p2-order-row">
+                <span class="p2-order-label">Photo session with new couples</span>
+              </li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Session 8: Travel & Google Map Directions -->
+    <section id="sec-travel" class="p2-travel-wrap" aria-labelledby="heading-travel">
+      <span class="p2-travel-lavender-wrap reveal-item" aria-hidden="true">
+        <img
+          src="./assets/images/p2-kids-lavender.png"
+          alt=""
+          width="375"
+          height="888"
+          loading="lazy"
+          class="p2-travel-lavender"
+        >
+      </span>
+
+      <div class="p2-travel-card reveal-item">
+        <h2 id="heading-travel" class="p2-travel-title noto-serif-display">Travel</h2>
+        <p class="p2-travel-sub noto-serif-body">Tap on icon to get google map direction</p>
+
+        <div class="p2-travel-columns">
+          <!-- Wedding Travel Column -->
+          <div class="p2-travel-col p2-travel-col--wedding">
+            <h3 class="p2-travel-col-title noto-serif-display">Wedding</h3>
+
+            <a
+              href="https://maps.app.goo.gl/Wq51KSBJSRhVHWzN9"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="p2-travel-link p2-travel-link--main"
+              aria-label="Open Google Maps for Wedding Location, Loyal Convention Center, Kumbanad"
+            >
+              <img
+                src="./assets/images/travel-wedding.png"
+                alt=""
+                width="221"
+                height="233"
+                loading="lazy"
+                class="p2-travel-icon p2-travel-icon--main"
+              >
+              <span class="p2-travel-label noto-serif-display">Wedding Location</span>
+              <span class="p2-travel-place noto-serif-body">Loyal Convention Center, Kumbanad</span>
+            </a>
+
+            <div class="p2-travel-subgrid">
+              <a
+                href="https://maps.app.goo.gl/r3eLA4fsbioJYL6c7"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="p2-travel-link"
+                aria-label="Open Google Maps for Nearest Bus Stop, Kumbanad Hebron"
+              >
+                <img
+                  src="./assets/images/travel-bus.png"
+                  alt=""
+                  width="144"
+                  height="164"
+                  loading="lazy"
+                  class="p2-travel-icon"
+                >
+                <span class="p2-travel-label noto-serif-display">Nearest Bus Stop</span>
+                <span class="p2-travel-place noto-serif-body">Kumbanad Hebron</span>
+                <span class="p2-travel-note noto-serif-body">(Take bus from Thiruvalla to Kozhencherry)</span>
+              </a>
+
+              <a
+                href="https://maps.app.goo.gl/r3eLA4fsbioJYL6c7"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="p2-travel-link"
+                aria-label="Open Google Maps for Thiruvalla Railway Station"
+              >
+                <img
+                  src="./assets/images/travel-train.png"
+                  alt=""
+                  width="155"
+                  height="155"
+                  loading="lazy"
+                  class="p2-travel-icon"
+                >
+                <span class="p2-travel-label noto-serif-display">Nearest Railway Station</span>
+                <span class="p2-travel-place noto-serif-body">Thiruvalla Railway Station</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Engagement Travel Column -->
+          <div class="p2-travel-col p2-travel-col--engagement">
+            <h3 class="p2-travel-col-title noto-serif-display">Engagement</h3>
+
+            <a
+              href="https://maps.app.goo.gl/P3JFKB1SrmzQPqyr6"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="p2-travel-link p2-travel-link--main"
+              aria-label="Open Google Maps for Engagement Location, La Maria Castle, Kecheri"
+            >
+              <img
+                src="./assets/images/travel-engagement.png"
+                alt=""
+                width="237"
+                height="252"
+                loading="lazy"
+                class="p2-travel-icon p2-travel-icon--main"
+              >
+              <span class="p2-travel-label noto-serif-display">Engagement Location</span>
+              <span class="p2-travel-place noto-serif-body">La Maria Castle, Kecheri</span>
+            </a>
+
+            <div class="p2-travel-subgrid">
+              <a
+                href="https://maps.app.goo.gl/vXhmFRF9JaaezUzq5"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="p2-travel-link"
+                aria-label="Open Google Maps for Nearest Bus Stop, Kecheri"
+              >
+                <img
+                  src="./assets/images/travel-bus.png"
+                  alt=""
+                  width="144"
+                  height="164"
+                  loading="lazy"
+                  class="p2-travel-icon"
+                >
+                <span class="p2-travel-label noto-serif-display">Nearest Bus Stop</span>
+                <span class="p2-travel-place noto-serif-body">Kecheri</span>
+                <span class="p2-travel-note noto-serif-body">(Take bus from Thrissur to Kunnamkulam)</span>
+              </a>
+
+              <a
+                href="https://maps.app.goo.gl/dSJTy4YECkYoZuWb7"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="p2-travel-link"
+                aria-label="Open Google Maps for Thrissur Railway Station"
+              >
+                <img
+                  src="./assets/images/travel-train.png"
+                  alt=""
+                  width="155"
+                  height="155"
+                  loading="lazy"
+                  class="p2-travel-icon"
+                >
+                <span class="p2-travel-label noto-serif-display">Nearest Railway Station</span>
+                <span class="p2-travel-place noto-serif-body">Thrissur Railway Station</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Shared Nearest Airport -->
+        <div class="p2-travel-airport">
+          <a
+            href="https://maps.app.goo.gl/m6yNAXMjiSFp8Eft6"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="p2-travel-link p2-travel-link--airport"
+            aria-label="Open Google Maps for Cochin International Airport"
+          >
+            <img
+              src="./assets/images/travel-airport.png"
+              alt=""
+              width="138"
+              height="149"
+              loading="lazy"
+              class="p2-travel-icon p2-travel-icon--airport"
+            >
+            <span class="p2-travel-label noto-serif-display">Nearest Airport</span>
+            <span class="p2-travel-place noto-serif-body">Cochin International Airport</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Session 9: Photo Gallery Mosaic -->
+    <section id="sec-photos" class="p2-gallery-wrap" aria-labelledby="heading-photos">
+      <span class="p2-gallery-lavender-wrap reveal-item" aria-hidden="true">
+        <img
+          src="./assets/images/p2-lavender-right.png"
+          alt=""
+          width="307"
+          height="885"
+          loading="lazy"
+          class="p2-gallery-lavender"
+        >
+      </span>
+
+      <div class="p2-gallery-card reveal-item">
+          <h2 id="heading-photos" class="p2-gallery-title noto-serif-display">Photo Gallery</h2>
+          <p class="p2-gallery-sub noto-serif-body">Tap any photo to view full size or download</p>
+
+          <div class="p2-gallery-grid">
+            <button
+              type="button"
+              class="p2-gallery-tile p2-gallery-tile--t1"
+              data-gallery-src="./assets/images/gallery-04.jpg"
+              data-gallery-name="Joel-Julia-Photo-01.jpg"
+              aria-label="Open full-resolution photo 1 of 10"
+            >
+              <img
+                src="./assets/images/gallery-04.jpg"
+                alt="Joel and Julia smiling beside garden railing with green vines"
+                width="682"
+                height="1024"
+                loading="lazy"
+                class="p2-gallery-img p2-gallery-img--upper"
+              >
+            </button>
+
+            <button
+              type="button"
+              class="p2-gallery-tile p2-gallery-tile--t2"
+              data-gallery-src="./assets/images/gallery-01.jpg"
+              data-gallery-name="Joel-Julia-Photo-02.jpg"
+              aria-label="Open full-resolution photo 2 of 10"
+            >
+              <img
+                src="./assets/images/gallery-01.jpg"
+                alt="Close portrait of Joel embracing Julia through a white window frame"
+                width="682"
+                height="1024"
+                loading="lazy"
+                class="p2-gallery-img p2-gallery-img--upper"
+              >
+            </button>
+
+            <button
+              type="button"
+              class="p2-gallery-tile p2-gallery-tile--t3"
+              data-gallery-src="./assets/images/gallery-08.jpg"
+              data-gallery-name="Joel-Julia-Photo-03.jpg"
+              aria-label="Open full-resolution photo 3 of 10"
+            >
+              <img
+                src="./assets/images/gallery-08.jpg"
+                alt="Joel holding Julia's hand while walking up forest steps"
+                width="682"
+                height="1024"
+                loading="lazy"
+                class="p2-gallery-img p2-gallery-img--upper"
+              >
+            </button>
+
+            <button
+              type="button"
+              class="p2-gallery-tile p2-gallery-tile--t4"
+              data-gallery-src="./assets/images/gallery-02.jpg"
+              data-gallery-name="Joel-Julia-Photo-04.jpg"
+              aria-label="Open full-resolution photo 4 of 10"
+            >
+              <img
+                src="./assets/images/gallery-02.jpg"
+                alt="Joel and Julia sitting on navy blue steps between clay pots"
+                width="682"
+                height="1024"
+                loading="lazy"
+                class="p2-gallery-img p2-gallery-img--mid"
+              >
+            </button>
+
+            <button
+              type="button"
+              class="p2-gallery-tile p2-gallery-tile--t5"
+              data-gallery-src="./assets/images/gallery-05.jpg"
+              data-gallery-name="Joel-Julia-Photo-05.jpg"
+              aria-label="Open full-resolution photo 5 of 10"
+            >
+              <img
+                src="./assets/images/gallery-05.jpg"
+                alt="Joel and Julia framed behind lace window curtains"
+                width="682"
+                height="1024"
+                loading="lazy"
+                class="p2-gallery-img p2-gallery-img--upper"
+              >
+            </button>
+
+            <button
+              type="button"
+              class="p2-gallery-tile p2-gallery-tile--t6 p2-gallery-tile--landscape"
+              data-gallery-src="./assets/images/gallery-06.jpg"
+              data-gallery-name="Joel-Julia-Photo-06.jpg"
+              aria-label="Open full-resolution photo 6 of 10"
+            >
+              <img
+                src="./assets/images/gallery-06.jpg"
+                alt="Joel walking toward Julia seated on the navy blue steps"
+                width="1024"
+                height="682"
+                loading="lazy"
+                class="p2-gallery-img p2-gallery-img--mid"
+              >
+            </button>
+
+            <button
+              type="button"
+              class="p2-gallery-tile p2-gallery-tile--t7"
+              data-gallery-src="./assets/images/gallery-07.jpg"
+              data-gallery-name="Joel-Julia-Photo-07.jpg"
+              aria-label="Open full-resolution photo 7 of 10"
+            >
+              <img
+                src="./assets/images/gallery-07.jpg"
+                alt="Joel and Julia smiling on a white garden bench beneath red bougainvillea"
+                width="682"
+                height="1024"
+                loading="lazy"
+                class="p2-gallery-img p2-gallery-img--mid"
+              >
+            </button>
+
+            <button
+              type="button"
+              class="p2-gallery-tile p2-gallery-tile--t8 p2-gallery-tile--landscape"
+              data-gallery-src="./assets/images/gallery-09.jpg"
+              data-gallery-name="Joel-Julia-Photo-08.jpg"
+              aria-label="Open full-resolution photo 8 of 10"
+            >
+              <img
+                src="./assets/images/gallery-09.jpg"
+                alt="Joel and Julia laughing side by side in front of tall French windows"
+                width="1024"
+                height="682"
+                loading="lazy"
+                class="p2-gallery-img p2-gallery-img--mid"
+              >
+            </button>
+
+            <button
+              type="button"
+              class="p2-gallery-tile p2-gallery-tile--t9"
+              data-gallery-src="./assets/images/gallery-03.jpg"
+              data-gallery-name="Joel-Julia-Photo-09.jpg"
+              aria-label="Open full-resolution photo 9 of 10"
+            >
+              <img
+                src="./assets/images/gallery-03.jpg"
+                alt="Joel and Julia standing on the lawn before the navy wall"
+                width="682"
+                height="1024"
+                loading="lazy"
+                class="p2-gallery-img p2-gallery-img--upper"
+              >
+            </button>
+
+            <button
+              type="button"
+              class="p2-gallery-tile p2-gallery-tile--t10"
+              data-gallery-src="./assets/images/gallery-10.jpg"
+              data-gallery-name="Joel-Julia-Photo-10.jpg"
+              aria-label="Open full-resolution photo 10 of 10"
+            >
+              <img
+                src="./assets/images/gallery-10.jpg"
+                alt="Joel and Julia smiling beneath a traditional Kerala tiled portico"
+                width="682"
+                height="1024"
+                loading="lazy"
+                class="p2-gallery-img p2-gallery-img--upper"
+              >
+            </button>
+          </div>
+        </div>
+      </section>
+
+    <!-- Session 10: Wedding Colour Palette -->
+    <section id="sec-theme" class="p2-theme-wrap" aria-labelledby="heading-theme">
+      <span class="p2-theme-lavender-wrap reveal-item" aria-hidden="true">
+        <img
+          src="./assets/images/p2-kids-lavender.png"
+          alt=""
+          width="375"
+          height="888"
+          loading="lazy"
+          class="p2-theme-lavender"
+        >
+      </span>
+
+      <div class="p2-theme-card reveal-item">
+        <h2 id="heading-theme" class="p2-theme-title noto-serif-display">Wedding Colour Palette</h2>
+        <p class="p2-theme-sub noto-serif-body">Any shades of below listed colour</p>
+
+        <div class="p2-theme-groups">
+          <!-- Immediate Family: Lavender / Lilac -->
+          <div class="p2-theme-group p2-theme-group--immediate">
+            <div class="p2-theme-items p2-theme-items--single">
+              <div class="p2-theme-item">
+                <img
+                  src="./assets/images/palette-lavender.jpg"
+                  alt="Lavender and lilac formal attire inspiration for immediate family"
+                  width="353"
+                  height="597"
+                  loading="lazy"
+                  class="p2-theme-photo"
+                >
+                <img
+                  src="./assets/images/palette-swatch-lavender.png"
+                  alt="Lilac lavender colour swatch"
+                  width="192"
+                  height="192"
+                  loading="lazy"
+                  class="p2-theme-swatch"
+                >
+              </div>
+            </div>
+            <p class="p2-theme-group-label noto-serif-body">Immediate family</p>
+          </div>
+
+          <!-- Extended Family: Dusty Blue, Sage Green & Powder Blue-Grey -->
+          <div class="p2-theme-group p2-theme-group--extended">
+            <div class="p2-theme-items p2-theme-items--trio">
+              <div class="p2-theme-item">
+                <img
+                  src="./assets/images/palette-blue.jpg"
+                  alt="Dusty blue reception decor inspiration"
+                  width="335"
+                  height="597"
+                  loading="lazy"
+                  class="p2-theme-photo"
+                >
+                <img
+                  src="./assets/images/palette-swatch-blue.png"
+                  alt="Dusty periwinkle blue colour swatch"
+                  width="192"
+                  height="192"
+                  loading="lazy"
+                  class="p2-theme-swatch"
+                >
+              </div>
+
+              <div class="p2-theme-item">
+                <img
+                  src="./assets/images/palette-sage.jpg"
+                  alt="Sage green floral arch drape inspiration"
+                  width="360"
+                  height="597"
+                  loading="lazy"
+                  class="p2-theme-photo"
+                >
+                <img
+                  src="./assets/images/palette-swatch-sage.png"
+                  alt="Sage green colour swatch"
+                  width="192"
+                  height="192"
+                  loading="lazy"
+                  class="p2-theme-swatch"
+                >
+              </div>
+
+              <div class="p2-theme-item">
+                <img
+                  src="./assets/images/palette-mist.jpg"
+                  alt="Light mist blue-grey suit attire inspiration"
+                  width="396"
+                  height="624"
+                  loading="lazy"
+                  class="p2-theme-photo"
+                >
+                <img
+                  src="./assets/images/palette-swatch-mist.png"
+                  alt="Soft mist blue colour swatch"
+                  width="192"
+                  height="192"
+                  loading="lazy"
+                  class="p2-theme-swatch"
+                >
+              </div>
+            </div>
+            <p class="p2-theme-group-label noto-serif-body">Extended family</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="p2-footer reveal-item">
+      <img
+        src="./assets/images/monogram.png"
+        alt="Joel and Julia monogram"
+        width="436"
+        height="463"
+        loading="lazy"
+        class="p2-footer__monogram"
+      >
+      <p class="p2-footer__tag caveat-hashtag">#JoeliaSaidIDo</p>
+      <hr class="p2-footer__rule" aria-hidden="true">
+      <p class="p2-footer__date noto-serif-body">30th December, 2026</p>
+    </footer>
+  </section>
+
+  <!-- Persistent bottom-left vinyl music toggle button -->
+  <button
+    type="button"
+    id="music-toggle-btn"
+    class="music-btn"
+    aria-pressed="false"
+    aria-label="Unmute and play background music"
+  >
+    <span class="music-btn__disc-wrap">
+      <span class="music-btn__state music-btn__state--play" aria-hidden="true">
+        <img
+          src="./assets/images/vinyl-ring.png"
+          alt=""
+          width="342"
+          height="342"
+          class="music-btn__disc"
+        >
+        <span class="music-btn__center">
+          <img
+            src="./assets/images/play.png"
+            alt=""
+            width="146"
+            height="146"
+            class="music-btn__icon"
+          >
+        </span>
+      </span>
+
+      <span class="music-btn__state music-btn__state--pause" aria-hidden="true">
+        <img
+          src="./assets/images/tap-to-pause.png"
+          alt=""
+          width="342"
+          height="342"
+          class="music-btn__disc music-btn__disc--pause"
+        >
+        <span class="music-btn__center music-btn__center--pause">
+          <img
+            src="./assets/images/pause.png"
+            alt=""
+            width="308"
+            height="308"
+            class="music-btn__icon"
+          >
+        </span>
+      </span>
+    </span>
+  </button>
+
+  <!-- Full-resolution photo lightbox modal -->
+  <dialog id="gallery-lightbox" class="gallery-lightbox" aria-label="Full resolution photo viewer" closedby="any">
+    <div class="gallery-lightbox__bar">
+      <span id="lightbox-counter" class="gallery-lightbox__counter noto-serif-meta">1 / 10</span>
+      <button
+        type="button"
+        id="lightbox-close"
+        class="gallery-lightbox__close"
+        aria-label="Close photo viewer"
+      >
+        &times;
+      </button>
+    </div>
+
+    <div class="gallery-lightbox__stage">
+      <button
+        type="button"
+        id="lightbox-prev"
+        class="gallery-lightbox__nav gallery-lightbox__nav--prev"
+        aria-label="Previous photo"
+      >
+        &#8249;
+      </button>
+
+      <img id="lightbox-img" class="gallery-lightbox__img" src="" alt="">
+
+      <button
+        type="button"
+        id="lightbox-next"
+        class="gallery-lightbox__nav gallery-lightbox__nav--next"
+        aria-label="Next photo"
+      >
+        &#8250;
+      </button>
+    </div>
+
+    <div class="gallery-lightbox__footer">
+      <p id="lightbox-caption" class="gallery-lightbox__caption noto-serif-body"></p>
+      <a
+        id="lightbox-download"
+        href="#"
+        download="Joel-Julia-Photo.jpg"
+        class="p2-pill-btn gallery-lightbox__download noto-serif-body"
+      >
+        Download Photo
+      </a>
+    </div>
+  </dialog>
+</body>
+</html>
