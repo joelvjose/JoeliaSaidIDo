@@ -355,12 +355,8 @@
   const galleryTiles = Array.from(document.querySelectorAll('.p2-gallery-tile[data-gallery-src]'));
   const lightbox = document.getElementById('gallery-lightbox');
   const lightboxImg = document.getElementById('lightbox-img');
-  const lightboxCounter = document.getElementById('lightbox-counter');
-  const lightboxCaption = document.getElementById('lightbox-caption');
   const lightboxDownload = document.getElementById('lightbox-download');
   const lightboxClose = document.getElementById('lightbox-close');
-  const lightboxPrev = document.getElementById('lightbox-prev');
-  const lightboxNext = document.getElementById('lightbox-next');
 
   let activeGalleryIndex = 0;
   let lastTriggerTile = null;
@@ -377,8 +373,6 @@
 
     lightboxImg.src = src;
     lightboxImg.alt = alt;
-    if (lightboxCounter) lightboxCounter.textContent = `${activeGalleryIndex + 1} / ${galleryTiles.length}`;
-    if (lightboxCaption) lightboxCaption.textContent = alt;
     if (lightboxDownload) {
       lightboxDownload.href = src;
       lightboxDownload.setAttribute('download', filename);
@@ -396,8 +390,6 @@
       });
     });
 
-    lightboxPrev?.addEventListener('click', () => renderLightboxPhoto(activeGalleryIndex - 1));
-    lightboxNext?.addEventListener('click', () => renderLightboxPhoto(activeGalleryIndex + 1));
     lightboxClose?.addEventListener('click', () => lightbox.close());
 
     // Backdrop click fallback for browsers without closedby="any"

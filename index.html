@@ -21,8 +21,8 @@
   <link href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@100..900&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&icon_names=calendar_month,location_on,schedule" rel="stylesheet">
 
-  <link rel="stylesheet" href="./styles.css?v=46">
-  <script src="./script.js?v=2" defer></script>
+  <link rel="stylesheet" href="./styles.css?v=49">
+  <script src="./script.js?v=3" defer></script>
 </head>
 <body>
   <!-- Repeating background music -->
@@ -1341,7 +1341,6 @@
 
       <div class="p2-gallery-card reveal-item">
           <h2 id="heading-photos" class="p2-gallery-title noto-serif-display">Photo Gallery</h2>
-          <p class="p2-gallery-sub noto-serif-body">Tap any photo to view full size or download</p>
 
           <div class="p2-gallery-grid">
             <button
@@ -1693,7 +1692,6 @@
   <!-- Full-resolution photo lightbox modal -->
   <dialog id="gallery-lightbox" class="gallery-lightbox" aria-label="Full resolution photo viewer" closedby="any">
     <div class="gallery-lightbox__bar">
-      <span id="lightbox-counter" class="gallery-lightbox__counter noto-serif-meta">1 / 10</span>
       <button
         type="button"
         id="lightbox-close"
@@ -1705,36 +1703,17 @@
     </div>
 
     <div class="gallery-lightbox__stage">
-      <button
-        type="button"
-        id="lightbox-prev"
-        class="gallery-lightbox__nav gallery-lightbox__nav--prev"
-        aria-label="Previous photo"
-      >
-        &#8249;
-      </button>
-
       <img id="lightbox-img" class="gallery-lightbox__img" src="" alt="">
-
-      <button
-        type="button"
-        id="lightbox-next"
-        class="gallery-lightbox__nav gallery-lightbox__nav--next"
-        aria-label="Next photo"
-      >
-        &#8250;
-      </button>
     </div>
 
     <div class="gallery-lightbox__footer">
-      <p id="lightbox-caption" class="gallery-lightbox__caption noto-serif-body"></p>
       <a
         id="lightbox-download"
         href="#"
         download="Joel-Julia-Photo.jpg"
         class="p2-pill-btn gallery-lightbox__download noto-serif-body"
       >
-        Download Photo
+        Download
       </a>
     </div>
   </dialog>
